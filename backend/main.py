@@ -16,7 +16,7 @@ print(">>> grpc_generated 搜索路径:", spec.submodule_search_locations if spe
 # 添加项目根目录到路径
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from grpc_generated.user_service import serve as serve_grpc
+from grpc_generated.auto_crud_service import serve as serve_grpc
 from graphql_api.app import app as graphql_app
 from config.database import init_db
 

@@ -8,15 +8,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from flask import Flask, request, jsonify, Response
 from ariadne import graphql_sync
-# 直接导入你写好的 schema 对象
-from graphql_api.schema import schema   # 导的是变量，不是模块   # 确保该文件里已实例化好 schema
+from backend.graphql_api.auto_schema import schema  # 新生成
 
 app = Flask(__name__)
 
 # ------------------ 路由 ------------------
 @app.route("/graphql", methods=["GET"])
 def graphql_explorer():
-    """返回手写 GraphQL Playground"""
     explorer_html = '''
     <!DOCTYPE html>
     <html>
@@ -45,14 +43,11 @@ def graphql_explorer():
           <div class="panel">
             <h3>查询</h3>
             <textarea id="query">{
-  user(id: 1) {
-    id
-    username
-    email
-  }
-  users(limit: 2) {
-    id
-    username
+  SurveyEnterprise(limit: 2, search: "清美") {
+    survey_id
+    enterprise_name
+    contact_name
+    vehicle_plan_3y
   }
 }</textarea>
           </div>
