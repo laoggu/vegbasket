@@ -1,138 +1,77 @@
-# 快速开始指南
+# 快速开始指南（5 分钟跑通）
 
 ## 前置要求
+- Python ≥ 3.10  
+- Node.js ≥ 18  
+- MySQL 8.0+（或 MariaDB 10.6+）
 
-1. **Python 3.8+** - [下载地址](https://www.python.org/downloads/)
-2. **Node.js 14+** - [下载地址](https://nodejs.org/)
-3. **MySQL 5.7+** - [下载地址](https://dev.mysql.com/downloads/mysql/)
+---
 
-## 5分钟快速启动
-
-### 步骤1: 创建数据库
-
+## ① 创建数据库
 ```sql
-CREATE DATABASE test_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE db_vegbasket CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-### 步骤2: 配置数据库连接
-
-编辑 `backend/.env` 文件（如果不存在，复制 `.env.example`）：
-
-```env
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_password
-DB_NAME=test_system
-```
-
-### 步骤3: 安装依赖
-
-**Windows:**
-```bash
-scripts\setup.bat
-```
-
-**Linux/Mac:**
-```bash
-chmod +x scripts/setup.sh
-./scripts/setup.sh
-```
-
-### 步骤4: 启动服务
-
-**Windows:**
-```bash
-scripts\start.bat
-```
-
-**Linux/Mac:**
-```bash
-chmod +x scripts/start.sh
-./scripts/start.sh
-```
-
-或者手动启动：
-
-**终端1 - 后端:**
+## ② 配置连接
 ```bash
 cd backend
-python main.py
+cp .env.example .env
+# 编辑 .env 修改数据库账号密码
 ```
 
-**终端2 - 前端:**
+## ③ 一键安装
 ```bash
+# Windows
+scripts\setup.bat
+
+# Linux / macOS
+chmod +x scripts/setup.sh && ./scripts/setup.sh
+```
+
+## ④ 启动服务
+```bash
+# 终端 1 - 后端
+cd backend
+python main.py
+# → GraphQL : http://localhost:5000/graphql
+# → gRPC    : localhost:50051
+
+# 终端 2 - 前端
 cd frontend
-npm run serve
+npm run dev
+# → http://localhost:8081
 ```
 
-### 步骤5: 访问应用
+## ⑤ 验证
+浏览器打开 http://localhost:8081 → 点击「问卷查询」→ 看到企业列表即成功。
 
-- 🌐 **前端界面**: http://localhost:8080
-- 🔍 **GraphQL界面**: http://localhost:5000/graphql
-- ⚡ **gRPC服务**: localhost:50051
+---
 
-## 测试功能
-
-### 1. 使用GraphQL创建用户
-
-访问 http://localhost:5000/graphql，执行：
-
+## 60 秒测试
 ```graphql
-mutation {
-  createUser(input: {
-    username: "testuser"
-    email: "test@example.com"
-    fullName: "测试用户"
-  }) {
-    user {
-      id
-      username
-      email
-    }
-    success
-    message
+# 查企业
+{
+  SurveyEnterprise(limit: 3, search: "清美") {
+    survey_id
+    enterprise_name
+    revenue_2025
   }
 }
 ```
 
-### 2. 查询用户列表
-
-```graphql
-query {
-  users {
-    edges {
-      node {
-        id
-        username
-        email
-        fullName
-        isActive
-      }
-    }
-  }
-}
-```
-
-### 3. 使用前端界面
-
-访问 http://localhost:8080，使用用户管理界面进行CRUD操作。
+---
 
 ## 常见问题
+| 问题 | 一键解决 |
+| --- | --- |
+| 数据库连接失败 | 确认 MySQL 运行且 `.env` 账号密码正确 |
+| 端口被占用 | 改 `backend/.env` 或 `frontend/vite.config.js` 端口 |
+| 表结构变动 | `python backend/generator.py` → 重启后端 |
 
-### Q: 数据库连接失败？
-A: 检查MySQL服务是否运行，确认`.env`文件中的配置正确。
-
-### Q: gRPC代码未找到？
-A: 运行 `python backend/scripts/generate_proto.py` 生成代码。
-
-### Q: 端口被占用？
-A: 修改相应配置文件中的端口号。
+---
 
 ## 下一步
-
-- 查看 [API文档](docs/API.md) 了解完整的API接口
-- 查看 [安装指南](INSTALL.md) 了解详细配置
-- 查看 [README](README.md) 了解项目结构
-
-
+- [安装细节](install.md)  
+- [API 速查](api.md)  
+- [项目简介](README.md)
+```

@@ -34,7 +34,7 @@ cd ..
 
 echo ""
 echo "服务已启动！"
-echo "前端: http://localhost:8080"
+echo "前端: http://localhost:8081"
 echo "GraphQL: http://localhost:5000/graphql"
 echo "gRPC: localhost:50051"
 echo ""

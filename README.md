@@ -61,14 +61,15 @@ test-system/
 
 ### 1. 前置要求
 
-- Python 3.8+
-- Node.js 14+
-- MySQL 5.7+
+- Python ≥ 3.10  
+- Node.js ≥ 18  
+- MySQL 8.0+（或 MariaDB 10.6+）  
+- npm ≥ 9  
 
 ### 2. 创建数据库
 
 ```sql
-CREATE DATABASE test_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE db_vegbasket CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 ### 3. 配置数据库
@@ -80,7 +81,7 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USER=root
 DB_PASSWORD=your_password
-DB_NAME=test_system
+DB_NAME=db_vegbasket
 ```
 
 ### 4. 安装依赖
@@ -111,7 +112,7 @@ chmod +x scripts/start.sh
 
 ### 6. 访问应用
 
-- 🌐 **前端界面**: http://localhost:8080
+- 🌐 **前端界面**: http://localhost:8081
 - 🔍 **GraphQL界面**: http://localhost:5000/graphql
 - ⚡ **gRPC服务**: localhost:50051
 
@@ -125,37 +126,31 @@ chmod +x scripts/start.sh
 
 ### GraphQL查询示例
 
+### 1. 列表 + 分页 + 模糊搜索
+**模板**：所有表均提供  
 ```graphql
-query {
-  users {
-    edges {
-      node {
-        id
-        username
-        email
-        fullName
-        isActive
-      }
-    }
+{
+  SurveyEnterprise(limit: 20, offset: 0, search: "清美") {
+    survey_id
+    enterprise_name
+    revenue_2025          # 如已从黑名单移除
+    contact_name
+    vehicle_plan_3y
   }
 }
 ```
+- `limit`：页大小（默认 10）  
+- `offset`：偏移（默认 0）  
+- `search`：对 **主键 id** 或 **企业名称** 模糊匹配（生成器已自动选最优列）
 
-### 创建用户
-
+### 2. 单条查询
 ```graphql
-mutation {
-  createUser(input: {
-    username: "testuser"
-    email: "test@example.com"
-    fullName: "测试用户"
-  }) {
-    user {
-      id
-      username
-    }
-    success
-    message
+{
+  SurveyEnterpriseById(id: 1) {
+    survey_id
+    enterprise_name
+    submit_time
+    suggestion
   }
 }
 ```
