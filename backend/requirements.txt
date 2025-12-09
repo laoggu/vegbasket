@@ -1,0 +1,17 @@
+# === 核心框架 ===
+SQLAlchemy==2.0.44
+grpcio==1.76.0
+grpcio-tools==1.76.0
+ariadne==0.22
+graphql-core==3.2.7
+graphene==3.4.3
+graphene-sqlalchemy==3.0.0rc2
+Flask==2.3.3
+
+# === 数据库驱动 ===
+PyMySQL==1.1.2
+cryptography==46.0.3
+
+# === 工具链 ===
+python-dotenv==1.2.1
+sqlacodegen==3.2.0
