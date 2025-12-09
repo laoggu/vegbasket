@@ -14,11 +14,17 @@ const routes = [
     name: 'Users',
     component: Users
   },
-  {
-    path: '/graphql',
-    name: 'GraphQLQuery',
-    component: GraphQLQuery
-  }
+    {
+        path: '/gq',          // ← 不再是 /graphql
+        name: 'GraphQLQuery',
+        component: () => import('../views/GraphQLQuery.vue')
+    },
+
+    {
+        path: '/survey',
+        name: 'Survey',
+        component: () => import('../views/Survey.vue')
+    }
 ]
 
 const router = createRouter({

@@ -6,7 +6,8 @@
         <div class="nav-links">
           <router-link to="/" class="nav-link">首页</router-link>
           <router-link to="/users" class="nav-link">用户管理</router-link>
-          <router-link to="/graphql" class="nav-link">GraphQL查询</router-link>
+          <router-link to="/gq" class="nav-link">GraphQL查询</router-link>
+          <router-link to="/survey" class="nav-link">问卷查询</router-link>
         </div>
       </div>
     </nav>

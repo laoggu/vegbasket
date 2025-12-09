@@ -16,7 +16,7 @@ DB_URL = "mysql+pymysql://root:111111@localhost:3306/db_vegbasket"
 # 1️⃣ 敏感字段黑名单（数据字典里不想暴露的列）
 BLACK_FIELD = {
     "legal_mobile",
-    "revenue_2025",   # 金额裸字段
+    #"revenue_2025",   # 金额裸字段
     "contact_mobile",
     "old_row",        # 审计痕迹
     "new_row",
